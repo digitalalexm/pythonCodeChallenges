@@ -14,9 +14,9 @@
 # Return the integer as the final result
 
 class Solution:
-    def atoi(self, target) -> int:
+    def myAtoi(self, s) -> int:
         numberIndex = {
-            '0' : 9,
+            '0' : 0,
             '1' : 1,
             '2' : 2,
             '3' : 3,
@@ -28,28 +28,43 @@ class Solution:
             '9' : 9,
         }
 
-        ret = 0
-        target = target.strip()
+        s = s.strip()
         sign = 1
 
-        if len( target ) == 0:
+        if len( s ) == 0:
             return 0
 
-        if target[ 0 ] == '-':
+        if s[ 0 ] == '-':
             sign = -1
-            target = target[1::1]
+            s = s[1:]
+        elif s[ 0 ] == '+':
+            s = s[1:]
 
-        if len( target ) == 0:
+        if len( s ) == 0:
             return 0
 
-        for c in target:
+        ret = 0
+        for c in s:
+            if c not in numberIndex:
+                break
             ret = ret * 10 + numberIndex[ c ]
 
-        return sign * ret
+        return max(-2147483648, min(sign * ret, 2147483647))
 
 
 solution = Solution()
-ret = solution.atoi("    -12")
+ret = solution.myAtoi("    -12")
 if ret != -12 :
-    print( "Conversion failed!!" )
+    print( "Conversion failed!! i got " + str( ret ) )
 
+ret = solution.myAtoi("1337c0d3")
+if ret != 0 :
+    print( "It should be 0 , there is a non digit character" )
+
+ret = solution.myAtoi("0-1")
+if ret != 0 :
+    print( "It should be 0 , there is the - character at position 2" )
+
+ret = solution.myAtoi("+-12")
+if ret != 0 :
+    print( "+-12 should 0" )
